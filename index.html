@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NIKO">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>NIKO • همراه شخصی تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--pink:#e88db8;--deep:#c86698;--pale:#fff0f7;--ink:#463845;--muted:#9c8b99;--line:#f1e2eb;--bg:#fff9fc;--shadow:0 12px 35px #c87ba51a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff9fc,#f8f2fa);font-family:Vazirmatn,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 15px}
+header{height:72px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:11px;position:sticky;top:0;background:#fff9fcdf;backdrop-filter:blur(16px);z-index:3}
+.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#f6b6d5,#d77eaa);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800;box-shadow:0 7px 18px #e9a1c455}
+.brand b{font-size:18px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:-3px}
+.header-actions{margin-right:auto;display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:12px;width:39px;height:39px;color:#b56e94;font-size:17px}
+main{flex:1;padding:14px 0 0}.tab{display:none}.tab.active{display:block}
+.hero{text-align:center;padding:17px 0 10px}.orb{width:116px;height:116px;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 25%,#fce5f1 65%,#f2c5dc);box-shadow:0 0 0 9px #fff9,0 0 45px #e99dc266;position:relative}.dino{font-size:62px;filter:drop-shadow(0 7px 5px #c67ba555)}.orb:after{content:"✦";position:absolute;right:13px;top:14px;color:#ce79a4}.hero h1{font-size:22px;margin:12px 0 3px}.hero p{font-size:12px;color:var(--muted);margin:0}
+.chips{display:flex;gap:7px;overflow:auto;padding:13px 0 10px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid #f1d8e6;background:#fff;border-radius:25px;padding:8px 12px;color:#a86f8e;font:11px Vazirmatn}
+.messages{display:flex;flex-direction:column;gap:10px;padding:7px 0 14px}.bubble{max-width:88%;padding:11px 14px;border-radius:17px;font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-start;background:#f7dce9;border-bottom-right-radius:5px}.assistant{align-self:flex-end;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-bottom-left-radius:5px}
+.composer-wrap{position:sticky;bottom:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#fff9fc 22%);z-index:2}.composer{display:flex;gap:7px;align-items:flex-end;background:#fff;border:1px solid #efdce7;border-radius:18px;padding:8px;box-shadow:var(--shadow)}textarea{flex:1;min-width:0;resize:none;border:0;outline:0;font:13px/1.8 Vazirmatn;color:var(--ink);padding:7px;background:transparent;max-height:110px}.send,.mic{border:0;width:39px;height:39px;border-radius:13px;font-size:18px}.send{background:linear-gradient(135deg,#efa9cb,#d77dab);color:white}.mic{background:#fff1f7;color:#bd6c98}.hint{text-align:center;color:#b5a6b3;font-size:9px;padding-top:5px}
+nav{position:sticky;bottom:0;background:#fffdfefa;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(7px + env(safe-area-inset-bottom));margin:0 -15px;z-index:4}
+nav button{border:0;background:none;color:#a99aa7;font:10px Vazirmatn;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px}nav button span{font-size:19px;line-height:1.2}nav button.active{color:var(--deep)}
+.section-head{padding:10px 2px 15px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:3px 0;color:var(--muted);font-size:11px}
+.form{display:flex;gap:7px;flex-wrap:wrap;background:#fff;padding:10px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin-bottom:14px}.form input{flex:1;min-width:100px;border:0;outline:0;padding:9px;font:12px Vazirmatn;background:transparent;color:var(--ink)}.form button,.primary{border:0;border-radius:11px;background:linear-gradient(135deg,#efa9cb,#d77dab);color:white;padding:9px 13px;font:11px Vazirmatn}
+.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}.item .title{flex:1;font-size:12px;overflow-wrap:anywhere}.item.done .title{text-decoration:line-through;color:#b7aab5}.item small{display:block;color:#b2a5b1;font-size:9px}.item button{border:0;background:#fff0f7;color:#b76a94;border-radius:8px;padding:6px 9px;font:11px Vazirmatn}.section-count{float:left;background:#fff0f7;color:#b96b96;padding:5px 10px;border-radius:20px;font-size:10px}
+.settings{display:grid;gap:12px;background:#fff;padding:15px;border:1px solid var(--line);border-radius:16px}.settings label{font-size:11px;color:#8d7c8a;display:grid;gap:6px}.settings input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:12px Vazirmatn;outline:none}.settings .check{display:flex;align-items:center;gap:8px}.settings .check input{width:auto}.note{margin:13px 0;padding:12px 14px;background:#fff5fa;border:1px solid #f5e1ec;border-radius:13px;color:#927e8d;font-size:10px;line-height:1.9}
+footer{text-align:center;color:#b9aab6;font-size:9px;padding:8px 0 5px}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#493b49;color:white;border-radius:12px;padding:9px 15px;font-size:11px;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}#toast.show{opacity:1}
+.empty{text-align:center;color:#b4a5b2;font-size:12px;padding:25px}
+</style></head>
+<body><div class="app">
+<header><div class="logo">N</div><div class="brand"><b>NIKO</b><small>Your Personal Companion ♡</small></div><div class="header-actions"><button class="iconbtn" id="speakToggle" title="صدا">◖</button><button class="iconbtn" id="privacyBtn" title="حالت محرمانه">♡</button></div></header>
+<main>
+<section class="tab active" id="chat">
+<div class="hero"><div class="orb"><div class="dino">🦕</div></div><h1>سلام، من نیکو‌ام.</h1><p>بیا با هم فکرهاتو مرتب کنیم و قدم‌به‌قدم پیش بریم.</p></div>
+<div class="chips"><button>امروز برام برنامه بچین</button><button>کمکم کن درس بخونم</button><button>حالم خوب نیست</button></div>
+<div class="messages" id="messages"></div>
+<div class="composer-wrap"><div class="composer"><textarea id="message" rows="1" placeholder="هرچی تو ذهنته برام بنویس..."></textarea><button class="mic" id="mic">🎙</button><button class="send" id="send">↑</button></div><div class="hint">برای ارسال روی فلش بزن ♡</div></div>
+</section>
+<section class="tab" id="tasks"><div class="section-head"><span class="section-count" id="taskCount">۰ کار</span><h2>کارهای من</h2><p>قدم‌های کوچیک، نتیجه‌های بزرگ.</p></div><form class="form" id="taskForm"><input id="taskTitle" placeholder="مثلاً ۲۰ دقیقه درس بخونم..." required><input id="taskDue" type="datetime-local"><button>＋ افزودن</button></form><div class="list" id="taskList"></div></section>
+<section class="tab" id="memories"><div class="section-head"><h2>حافظه نیکو</h2><p>یادداشت‌هایی که خودت انتخاب می‌کنی نگه داریم.</p></div><form class="form" id="memoryForm"><input id="memoryText" placeholder="یک نکته برای حافظه نیکو..." required><button>♡ ذخیره</button></form><div class="list" id="memoryList"></div><div class="note">این یادداشت‌ها فقط در حافظه مرورگر همین آیفون ذخیره می‌شوند. هر زمان بخواهی می‌توانی حذفشان کنی.</div></section>
+<section class="tab" id="settings"><div class="section-head"><h2>تنظیمات</h2><p>اتصال هوش مصنوعی و شخصی‌سازی نیکو.</p></div><form class="settings" id="settingsForm">
+<label>نامی که نیکو صدات کنه<input name="user_name" placeholder="اختیاری"></label>
+<label>آدرس API<input name="api_url" value="https://api.openai.com/v1/chat/completions"></label>
+<label>نام مدل<input name="api_model" value="gpt-4o-mini"></label>
+<label>کلید API<input name="api_key" type="password" placeholder="کلید API خودت"></label>
+<label>عبارت حالت محرمانه<input name="private_phrase" value="سردرد"></label>
+<label class="check"><input name="voice_enabled" type="checkbox" checked> خواندن پاسخ با صدای گوشی</label>
+<button class="primary">ذخیره تنظیمات</button></form>
+<div class="note"><b>اتصال هوش مصنوعی:</b> برای پاسخ هوشمند، API Key معتبر لازم است. کلید در حافظه محلی همین مرورگر ذخیره می‌شود. در این نسخه درخواست API مستقیماً از آیفون ارسال می‌شود؛ کلید را با کسی به اشتراک نگذار و از این نسخه روی دستگاه مشترک استفاده نکن.</div>
+<div class="note"><b>حریم خصوصی:</b> گفت‌وگوها، کارها و یادداشت‌ها روی همین آیفون در حافظه مرورگر ذخیره می‌شوند. با پاک کردن داده‌های Safari ممکن است حذف شوند. اگر API را فعال کنی، متن پیام برای ارائه‌دهنده API فرستاده می‌شود. حالت محرمانه با فرستادن عبارت تعیین‌شده فعال می‌شود و پیام‌های آن حالت ذخیره نمی‌شوند.</div>
+<button class="form" id="clearChat" style="color:#b76a94;justify-content:center">پاک کردن تاریخچه گفتگو</button>
+</section>
+</main><nav><button class="active" data-tab="chat"><span>✧</span>گفت‌وگو</button><button data-tab="tasks"><span>☷</span>کارها</button><button data-tab="memories"><span>♡</span>حافظه</button><button data-tab="settings"><span>⚙</span>تنظیمات</button></nav><footer>ساخته‌شده با عشق و کمی جادوی صورتی ♡</footer></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='niko_iphone_v1';let state=JSON.parse(localStorage.getItem(KEY)||'{"messages":[],"tasks":[],"memories":[],"settings":{"api_url":"https://api.openai.com/v1/chat/completions","api_model":"gpt-4o-mini","private_phrase":"سردرد","voice_enabled":true}}'),privateMode=false,speakOn=true;
+const systemPrompt="You are NIKO, a warm, thoughtful, masculine-voiced personal companion. Speak naturally in Persian unless the user uses another language. Be concise, kind, emotionally aware and occasionally firm when helping with goals. Do not pretend to have feelings, senses, or access to the user's phone. Never claim an action was completed unless it was. Do not diagnose health conditions. Help with planning, study, habits and reflection.";
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function bubble(role,text){let d=document.createElement('div');d.className='bubble '+role;d.textContent=text;$('#messages').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d}
+function draw(){ $('#messages').innerHTML='';state.messages.forEach(m=>bubble(m.role,m.content));$('#taskList').innerHTML='';$('#taskCount').textContent=state.tasks.length.toLocaleString('fa-IR')+' کار';state.tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='item'+(t.done?' done':'');let title=document.createElement('div');title.className='title';title.textContent=t.title;if(t.due){let sm=document.createElement('small');sm.textContent=new Date(t.due).toLocaleString('fa-IR');title.append(sm)}let ck=document.createElement('button');ck.textContent=t.done?'✓':'○';ck.onclick=()=>{t.done=!t.done;save();draw()};let del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{state.tasks.splice(i,1);save();draw()};d.append(ck,title,del);$('#taskList').append(d)});
+$('#memoryList').innerHTML='';state.memories.forEach((m,i)=>{let d=document.createElement('div');d.className='item';let t=document.createElement('div');t.className='title';t.textContent=m;let del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{state.memories.splice(i,1);save();draw()};d.append(t,del);$('#memoryList').append(d)});
+let f=$('#settingsForm');Object.entries(state.settings).forEach(([k,v])=>{let el=f.elements[k];if(el){if(el.type==='checkbox')el.checked=!!v;else el.value=v||''}})}
+function speak(t){if(!('speechSynthesis'in window))return;let u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.94;u.pitch=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}
+async function send(){let input=$('#message'),msg=input.value.trim();if(!msg)return;input.value='';bubble('user',msg);if(msg===state.settings.private_phrase){privateMode=true;bubble('assistant','حالت محرمانه فعاله. پیام‌های بعدی در تاریخچه ذخیره نمی‌شن. برای خروج، دکمه قلب بالای صفحه رو بزن.');return}
+if(!privateMode){state.messages.push({role:'user',content:msg});save()}
+let pending=bubble('assistant','دارم فکر می‌کنم...'),key=state.settings.api_key;
+if(!key){pending.textContent='من اینجام ♡ برای فعال شدن گفت‌وگوی هوشمند، از بخش تنظیمات API Key وارد کن. فعلاً می‌تونیم از کارها و حافظه من استفاده کنیم.';return}
+try{let context=state.messages.slice(-14).map(m=>({role:m.role,content:m.content}));let memory=state.memories.map(x=>'• '+x).join('\\n');let r=await fetch(state.settings.api_url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:state.settings.api_model,messages:[{role:'system',content:systemPrompt+'\\n\\nUser notes:\\n'+memory},...context],temperature:.75})});let data=await r.json();if(!r.ok)throw Error(data.error?.message||'خطا در اتصال API');let answer=data.choices?.[0]?.message?.content||'پاسخی دریافت نشد.';pending.textContent=answer;if(!privateMode){state.messages.push({role:'assistant',content:answer});save()}if(state.settings.voice_enabled&&speakOn)speak(answer)}catch(e){pending.textContent='اتصال به هوش مصنوعی ناموفق بود: '+e.message}}
+$('#send').onclick=send;$('#message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$$('.chips button').forEach(b=>b.onclick=()=>{$('#message').value=b.textContent;send()});
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.tab').forEach(x=>x.classList.remove('active'));$('#'+b.dataset.tab).classList.add('active')});
+$('#taskForm').onsubmit=e=>{e.preventDefault();state.tasks.unshift({title:$('#taskTitle').value,due:$('#taskDue').value,done:false});e.target.reset();save();draw();toast('به فهرست اضافه شد')};
+$('#memoryForm').onsubmit=e=>{e.preventDefault();state.memories.unshift($('#memoryText').value.trim());e.target.reset();save();draw();toast('در حافظه ذخیره شد')};
+$('#settingsForm').onsubmit=e=>{e.preventDefault();let f=e.target;state.settings={api_url:f.elements.api_url.value.trim(),api_model:f.elements.api_model.value.trim(),api_key:f.elements.api_key.value.trim(),private_phrase:f.elements.private_phrase.value||'سردرد',user_name:f.elements.user_name.value,voice_enabled:f.elements.voice_enabled.checked};save();toast('تنظیمات ذخیره شد')};
+$('#privacyBtn').onclick=()=>{privateMode=!privateMode;toast(privateMode?'حالت محرمانه روشن شد':'حالت محرمانه خاموش شد')};
+$('#speakToggle').onclick=()=>{speakOn=!speakOn;toast(speakOn?'خواندن پاسخ روشن':'خواندن پاسخ خاموش')};
+$('#clearChat').onclick=()=>{if(confirm('تاریخچه گفتگو پاک شود؟')){state.messages=[];save();draw();toast('تاریخچه پاک شد')}};
+$('#mic').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('تشخیص گفتار در این نسخه Safari ممکن است پشتیبانی نشود.');return}let rec=new SR();rec.lang='fa-IR';rec.onresult=e=>$('#message').value=e.results[0][0].transcript;rec.start()};
+draw();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
